@@ -1,0 +1,78 @@
+%% Figure standalone : petit réseau de neurones illustratif 3-5-5-2, sans étiquettes (bas droite de la page de titre). Neutre.
+%% Coordonnées en cm.
+% !TEX program = lualatex
+\documentclass[10pt,border=2pt,multi=tikzpicture]{standalone}
+
+\makeatletter\def\input@path{{../../}{../../../}}\makeatother % figpreamble.sty (images/) et diapocolors.sty (racine)
+
+\usepackage{figpreamble}
+
+\begin{document}
+\begin{tikzpicture}
+\draw[neutral!45,line width=0.35pt] (-1.725,0.475)--(-0.575,0.950);
+\draw[neutral!45,line width=0.35pt] (-1.725,0.475)--(-0.575,0.475);
+\draw[neutral!45,line width=0.35pt] (-1.725,0.475)--(-0.575,0.000);
+\draw[neutral!45,line width=0.35pt] (-1.725,0.475)--(-0.575,-0.475);
+\draw[neutral!45,line width=0.35pt] (-1.725,0.475)--(-0.575,-0.950);
+\draw[neutral!45,line width=0.35pt] (-1.725,0.000)--(-0.575,0.950);
+\draw[neutral!45,line width=0.35pt] (-1.725,0.000)--(-0.575,0.475);
+\draw[neutral!45,line width=0.35pt] (-1.725,0.000)--(-0.575,0.000);
+\draw[neutral!45,line width=0.35pt] (-1.725,0.000)--(-0.575,-0.475);
+\draw[neutral!45,line width=0.35pt] (-1.725,0.000)--(-0.575,-0.950);
+\draw[neutral!45,line width=0.35pt] (-1.725,-0.475)--(-0.575,0.950);
+\draw[neutral!45,line width=0.35pt] (-1.725,-0.475)--(-0.575,0.475);
+\draw[neutral!45,line width=0.35pt] (-1.725,-0.475)--(-0.575,0.000);
+\draw[neutral!45,line width=0.35pt] (-1.725,-0.475)--(-0.575,-0.475);
+\draw[neutral!45,line width=0.35pt] (-1.725,-0.475)--(-0.575,-0.950);
+\draw[neutral!45,line width=0.35pt] (-0.575,0.950)--(0.575,0.950);
+\draw[neutral!45,line width=0.35pt] (-0.575,0.950)--(0.575,0.475);
+\draw[neutral!45,line width=0.35pt] (-0.575,0.950)--(0.575,0.000);
+\draw[neutral!45,line width=0.35pt] (-0.575,0.950)--(0.575,-0.475);
+\draw[neutral!45,line width=0.35pt] (-0.575,0.950)--(0.575,-0.950);
+\draw[neutral!45,line width=0.35pt] (-0.575,0.475)--(0.575,0.950);
+\draw[neutral!45,line width=0.35pt] (-0.575,0.475)--(0.575,0.475);
+\draw[neutral!45,line width=0.35pt] (-0.575,0.475)--(0.575,0.000);
+\draw[neutral!45,line width=0.35pt] (-0.575,0.475)--(0.575,-0.475);
+\draw[neutral!45,line width=0.35pt] (-0.575,0.475)--(0.575,-0.950);
+\draw[neutral!45,line width=0.35pt] (-0.575,0.000)--(0.575,0.950);
+\draw[neutral!45,line width=0.35pt] (-0.575,0.000)--(0.575,0.475);
+\draw[neutral!45,line width=0.35pt] (-0.575,0.000)--(0.575,0.000);
+\draw[neutral!45,line width=0.35pt] (-0.575,0.000)--(0.575,-0.475);
+\draw[neutral!45,line width=0.35pt] (-0.575,0.000)--(0.575,-0.950);
+\draw[neutral!45,line width=0.35pt] (-0.575,-0.475)--(0.575,0.950);
+\draw[neutral!45,line width=0.35pt] (-0.575,-0.475)--(0.575,0.475);
+\draw[neutral!45,line width=0.35pt] (-0.575,-0.475)--(0.575,0.000);
+\draw[neutral!45,line width=0.35pt] (-0.575,-0.475)--(0.575,-0.475);
+\draw[neutral!45,line width=0.35pt] (-0.575,-0.475)--(0.575,-0.950);
+\draw[neutral!45,line width=0.35pt] (-0.575,-0.950)--(0.575,0.950);
+\draw[neutral!45,line width=0.35pt] (-0.575,-0.950)--(0.575,0.475);
+\draw[neutral!45,line width=0.35pt] (-0.575,-0.950)--(0.575,0.000);
+\draw[neutral!45,line width=0.35pt] (-0.575,-0.950)--(0.575,-0.475);
+\draw[neutral!45,line width=0.35pt] (-0.575,-0.950)--(0.575,-0.950);
+\draw[neutral!45,line width=0.35pt] (0.575,0.950)--(1.725,0.237);
+\draw[neutral!45,line width=0.35pt] (0.575,0.950)--(1.725,-0.237);
+\draw[neutral!45,line width=0.35pt] (0.575,0.475)--(1.725,0.237);
+\draw[neutral!45,line width=0.35pt] (0.575,0.475)--(1.725,-0.237);
+\draw[neutral!45,line width=0.35pt] (0.575,0.000)--(1.725,0.237);
+\draw[neutral!45,line width=0.35pt] (0.575,0.000)--(1.725,-0.237);
+\draw[neutral!45,line width=0.35pt] (0.575,-0.475)--(1.725,0.237);
+\draw[neutral!45,line width=0.35pt] (0.575,-0.475)--(1.725,-0.237);
+\draw[neutral!45,line width=0.35pt] (0.575,-0.950)--(1.725,0.237);
+\draw[neutral!45,line width=0.35pt] (0.575,-0.950)--(1.725,-0.237);
+\fill[neutral] (-1.725,0.475) circle (1.8pt);
+\fill[neutral] (-1.725,0.000) circle (1.8pt);
+\fill[neutral] (-1.725,-0.475) circle (1.8pt);
+\fill[neutral] (-0.575,0.950) circle (1.8pt);
+\fill[neutral] (-0.575,0.475) circle (1.8pt);
+\fill[neutral] (-0.575,0.000) circle (1.8pt);
+\fill[neutral] (-0.575,-0.475) circle (1.8pt);
+\fill[neutral] (-0.575,-0.950) circle (1.8pt);
+\fill[neutral] (0.575,0.950) circle (1.8pt);
+\fill[neutral] (0.575,0.475) circle (1.8pt);
+\fill[neutral] (0.575,0.000) circle (1.8pt);
+\fill[neutral] (0.575,-0.475) circle (1.8pt);
+\fill[neutral] (0.575,-0.950) circle (1.8pt);
+\fill[neutral] (1.725,0.237) circle (1.8pt);
+\fill[neutral] (1.725,-0.237) circle (1.8pt);
+\end{tikzpicture}
+\end{document}

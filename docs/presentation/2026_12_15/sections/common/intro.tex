@@ -1,0 +1,74 @@
+\Section*{Introduction}
+
+% signe d'une cellule : carré arrondi plein, coche blanche sur vert (avantage) ou croix blanche sur rouge (limite), puis une glose très courte
+\newcommand{\signbox}[2]{\tikz[baseline=-0.65ex,x=1em,y=1em]{\fill[#1,rounded corners=0.18em](-0.55,-0.55) rectangle (0.55,0.55);#2}}
+\newcommand{\pro}[1]{\signbox{ForestGreen}{\draw[white,line width=0.17em,line cap=round,line join=round](-0.3,0.02)--(-0.08,-0.25)--(0.32,0.28);}\hspace{5pt}#1}
+\newcommand{\con}[1]{\signbox{darkred}{\draw[white,line width=0.17em,line cap=round](-0.26,-0.26)--(0.26,0.26)(-0.26,0.26)--(0.26,-0.26);}\hspace{5pt}#1}
+% référence courte dans le texte : [Auteurs, année]
+\newcommand{\refin}[2]{{\footnotesize[#2, \citeyear{#1}]}}
+% cellule mise en avant à partir de l'overlay #1 (fond et texte accent)
+\newcommand{\hl}[2]{\only<#1>{\cellcolor{accent!12}}\alt<#1>{\textcolor{accent}{#2}}{#2}}
+
+\begin{frame}{Context and motivation}
+	\textbf{Goal:} solve a parametric PDE \coloredonly<1>[accent]{accurately} and \coloredonly<1>[accent]{quickly}, for many parameters $\bm{\mu}$
+
+	\vspace{3pt}
+	\textbf{Many-query contexts:} real-time simulation, digital twins, optimization, uncertainty quantification
+
+	\vspace{15pt}
+	\only<2->{%
+		\renewcommand{\arraystretch}{1.6}%
+		\makebox[\linewidth][c]{%
+			\begin{tabular}{@{}l@{\hspace{14pt}}l@{\hspace{14pt}}l@{}}
+				\toprule
+				                                              & \textbf{Classical methods} \footnotesize(FEM, FV, FD, spectral) & \textbf{Neural networks} \footnotesize(PINN, neural operator)   \\
+				\midrule
+				\textcolor{neutral}{single solve}             & \onslide<3->{\pro{efficient}}                                   & \onslide<3->{\con{costly optimization}}                         \\
+				\textcolor{neutral}{parametric}               & \onslide<3->{\con{one solve per $\bm{\mu}$}}                    & \onslide<3->{\pro{one optimization}}                            \\
+				\midrule
+				\textcolor{neutral}{theoretical guarantees}   & \onslide<4->{\hl{7-}{\pro{error analysis}}}                     & \onslide<4->{\con{none}}                                        \\
+				\textcolor{neutral}{approx. solution / space} & \onslide<5->{\con{linear / fixed}}                              & \onslide<5->{\hl{7-}{\pro{nonlinear / adapts to the solution}}} \\
+				\bottomrule
+			\end{tabular}%
+		}%
+	}
+
+	% 1re famille de l'ancienne slide « Related approaches » (supprimée ; la 2nde famille, solveur différentiable, concerne la 2nde hybridation)
+	\vspace{8pt}
+	\only<6->{%
+		\textbf{Enriched FE spaces:} GFEM \refin{StrouboulisCoppsBabuska2001}{Strouboulis et al.} $\;\cdot\;$ XFEM \refin{Moes1999}{Moës et al.} $\;\cdot\;$ $\varphi$-FEM \refin{DuprezLozinski2020}{Duprez and Lozinski}
+
+		\vspace{3pt}
+		\hspace{1em}\con{requires a priori knowledge} \footnotesize(solution / geometry)
+	}
+
+	\vspace{8pt}
+	\only<7->{%
+		\makebox[\linewidth][c]{\fcolorbox{accent}{white}{\textbf{\textcolor{accent}{Hybridization: enrich the FE space with a neural prior}}}}
+	}
+
+\end{frame}
+
+\begin{frame}{Parametric elliptic PDEs}
+	Let $\Omega \subset \mathbb{R}^d$ be the spatial domain ($d=1,2,3$) and $\mathcal{P} \subset \mathbb{R}^p$ the parameter space.
+
+	For \coloredonly<1>[accent]{one or several $\bm{\mu}\in \mathcal{P}$}, find $u(\,\cdot\,;\coloredonly<1>[accent]{\bm{\mu}}): \Omega\to \mathbb{R}$ such that
+
+	\begin{equation}\label{eq:pde}\tag{$\mathrm{P}$}
+		\left\{
+		\begin{aligned}
+			 & \mathcal{L}\big(u\,;\bm{x},\coloredonly<1>[accent]{\bm{\mu}}\big) = f(\bm{x},\coloredonly<1>[accent]{\bm{\mu}}), \; &  & \bm{x} \in \Omega, \\
+			 & \text{Dirichlet, Neumann or Robin BC}, \;                                                                           &  & \bm{x} \in \Gamma,
+		\end{aligned}
+		\right.
+	\end{equation}
+
+	with $\Gamma:=\partial \Omega$ the boundary of $\Omega$,	$f$ the source term and $\mathcal{L}$ the linear differential operator defined by
+
+	\begin{equation*}
+		\mathcal{L}(\cdot\,;\bm{x},\coloredonly<1>[accent]{\bm{\mu}}) : u \mapsto R(\bm{x},\coloredonly<1>[accent]{\bm{\mu}})\, u + \bm{C}(\bm{x},\coloredonly<1>[accent]{\bm{\mu}}) \cdot \nabla u - \frac{1}{\text{Pe}} \nabla \cdot \big(D(\bm{x},\coloredonly<1>[accent]{\bm{\mu}}) \nabla u\big).
+	\end{equation*}
+
+	where $R$ is the reaction, $\bm{C}$ the convection, $D$ the (symmetric positive definite) diffusion matrix and $\text{Pe}$ the Péclet number.
+
+\end{frame}

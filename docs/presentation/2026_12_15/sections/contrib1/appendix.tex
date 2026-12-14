@@ -1,0 +1,713 @@
+% annexes de la 1ère hybridation, reprises telles quelles de la soutenance (manuscrit_thesis_2026/soutenance/slides/sections/contrib1/appendix.tex)
+\sectiontarget{mult}\section{Multiplicative approach}
+
+\subsection{Method}
+
+\begin{frame}{Multiplicative approach\myfootcite{Ours2026}}
+	% \appendixtarget{mult}
+	\textbf{Enriched trial space:}
+	\vspace{-3pt}
+	\[
+		V_h^\times=\big\{u_{h,\theta}^\times=u_{\theta,M}\,p_h^\times-M,\quad p_h^\times\in 1+V_h^0\big\}
+	\]
+
+	\vspace{6pt}
+	\textbf{Lifted problem:} Need a prior $u_\theta$ that never vanishes.
+
+	\vspace{4pt}
+	Let $M\in\mathbb{R}_+$ be a constant such that $u_{\theta,M}=u_\theta+M>0$. Then $u_M=u+M$ solves
+	\vspace{-3pt}
+	\[
+		\left\{\begin{aligned}
+			\mathcal{L}(u_M) & = f &  & \text{in } \Omega, \\
+			u_M              & = M &  & \text{on } \Gamma,
+		\end{aligned}\right.
+		\qquad \text{so that } u=u_M-M.
+	\]
+
+	\vspace{6pt}
+	\textbf{Variational problem:} \quad Find $p_h^\times\in 1+V_h^0$ such that, $\forall v_h\in V_h^0$,
+	\vspace{-3pt}
+	\[
+		a\big(u_{\theta,M}\,p_h^\times,u_{\theta,M}\,v_h\big)=l\big(u_{\theta,M}\,v_h\big)\tag{$\mathrm{P}_h^\times$}.
+	\]
+\end{frame}
+
+\subsection{Convergence analysis}
+
+\begin{frame}{Convergence analysis: multiplicative approach\footnote[frame,1]{Stated in $L^2$ norm; similar result in $H^1$ semi-norm.}}
+	\setcounter{tcb@cnt@mytheo}{0}
+	\hypersetup{
+		citecolor=white,
+	}
+
+	\vspace{-10pt}
+
+	\begin{mytheo}{Standard FEM \footnotesize\parencite{Ern2004}\normalsize}{fem}
+		Let $u_h\in V_h^0$ be the solution of the standard FEM. Then,
+		\vspace{-3pt}
+		\[
+			\| u-u_h\|_{L^2} \leqslant C_{L^2} \, h^{k+1} |u|_{H^{k+1}}.
+		\]
+	\end{mytheo}
+
+	\addtocounter{tcb@cnt@mytheo}{1}\vspace{-4pt}\begin{mytheo}{Multiplicative approach \footnotesize\parencite{Ours2026}\normalsize}{mult}
+		Let $u_{h,\theta}^\times\in V_h^\times$ be the solution of ($\mathrm{P}_h^\times$) with $V_h^\times$ the enriched trial space. Then,
+		\vspace{-3pt}
+		\[
+			\| u-u_{h,\theta}^\times\|_{L^2} \leqslant \fcolorbox{red}{other!10!white}{$C_{\text{gain}}^{\times,M}$} \left(C_{L^2} \, h^{k+1} |u|_{H^{k+1}}\right).
+		\]
+	\end{mytheo}
+
+	\hypersetup{
+		citecolor=other,
+	}
+
+	\vspace{-5pt}
+	\centering
+	\normalsize $\fcolorbox{red}{white}{$\displaystyle C_{\text{gain}}^{\times,M}=C_{\theta,M}\left| \frac{u_M}{u_{\theta,M}} \right|_{H^{k+1}} \frac{\| u_{\theta,M}\|_{W^{1,\infty}}^2}{| u |_{H^{k+1}}}$} < 1 \;\Rightarrow\;$ \textcolor{darkred}{\textbf{improved error bound}}
+
+	\centering
+	\small with $C_{\theta,M}=\|u_{\theta,M}^{-1}\|_{L^{\infty}}+2|u_{\theta,M}^{-1}|_{W^{1,\infty}}+|u_{\theta,M}^{-1}|_{W^{2,\infty}}$
+\end{frame}
+
+\subsection{Comparison with additive approach}
+\begin{frame}{Multiplicative versus additive\footnote[frame,1]{Stated in $L^2$ norm; similar result in $H^1$ semi-norm.}}
+	\setcounter{tcb@cnt@mytheo}{3}
+	\setlength{\plotwidth}{0.40\textwidth}\setlength{\plotheight}{0.29\textwidth}
+
+	\vspace{-20pt}
+
+	\vspace{6pt}
+	\flushright
+	\large \textcolor{darkred}{\textbf{$M\to\infty$: multiplicative approach $\to$ additive approach}}
+
+	\vspace{-5pt}
+
+	\hypersetup{
+		citecolor=white,
+	}
+
+	\begin{mytheo}{Comparison of the gains \footnotesize\parencite{Ours2026}\normalsize}{comp}
+		The multiplicative gain converges to the additive gain when $M\to\infty$:
+		\vspace{-3pt}
+		\[
+			\fcolorbox{red}{other!10!white}{$C_{\text{gain}}^{\times,M}$}
+			\;\underset{M\to\infty}{\longrightarrow}\;
+			\fcolorbox{orange}{other!10!white}{$C_{\text{gain}}^{+}$}
+		\]
+	\end{mytheo}
+
+	\hypersetup{
+		citecolor=other,
+	}
+
+	\vspace{2pt}
+	\begin{minipage}[t]{0.40\linewidth}
+		\vspace{0pt}% haut de la minipage = haut du texte (sans cela, la ligne de base du graphique TikZ aligne le bas)
+		\textbf{Gain constants as a function of $M$ :}
+
+		1D Poisson, $\bm{\mu}=(0.3, 0.2, 0.1)$, $\mathbb{P}_1$
+	\end{minipage}
+	\hfill
+	\begin{minipage}[t]{0.56\linewidth}
+		\vspace{0pt}
+		\flushright
+
+		\cvgGainConstants{images/numeric/Poisson1D/gain_constants/output_deg0.csv}{1e4}\par
+	\end{minipage}
+\end{frame}
+
+\subsection{Numerical results}
+
+\begin{frame}{1D Poisson: problem considered}
+	\textbf{Problem statement:} Consider the Poisson problem in 1D with Dirichlet BC:
+	\vspace{-5pt}
+	\begin{equation*}
+		\left\{
+		\begin{aligned}
+			-\partial_{xx} u & = f, \; &  & \text{in } \; \Omega \times \mathcal{P},         \\
+			u                & =0, \;  &  & \text{on } \; \partial\Omega \times \mathcal{P},
+		\end{aligned}
+		\right.
+	\end{equation*}
+
+	\vspace{-5pt}
+	with $\Omega=(0,1)$ and $\mathcal{P}=[0,1]^3$ ($p=3$ parameters).
+
+	\vspace{8pt}
+	\textbf{Analytical solution:} $\bm{\mu}=(\mu_1,\mu_2,\mu_3) \in \mathcal{P}$
+
+	\vspace{-5pt}
+	\begin{equation*}
+		u(x,\bm{\mu})=\mu_1\sin(2\pi x)+\mu_2\sin(4\pi x)+\mu_3\sin(6\pi x).
+	\end{equation*}
+
+	\vspace{10pt}
+	\textbf{Parametric PINN training:} \\
+	MLP 6 layers (sine - 20, 80, 80, 80, 20, 10); Adam optimizer (10000 epochs - 5000 col. pts). \\
+	Imposing the Dirichlet BC exactly in the PINN with the levelset $\varphi$ defined by
+	\vspace{-8pt}
+	$$\varphi(x)=x(x-1).$$
+
+	\vspace{-4pt}
+	\textbf{Enriched FEM:} $\mathbb{P}_1$, additive and multiplicative ($M=3$ and $M=100$).
+\end{frame}
+
+\begin{frame}{1D Poisson: online phase}
+	\setlength{\plotwidth}{0.44\textwidth}\setlength{\plotheight}{0.33\textwidth}
+	\vspace{-12pt}
+	\hfill $\bm{\mu}=(0.8, 0.5, 0.8) $
+
+	\begin{minipage}[t]{0.54\linewidth}
+		\textbf{Relative $L^2$ error w.r.t.\ mesh size $h$:}
+		\vspace{4pt}
+
+		\makebox[\linewidth][c]{%
+			\cvgOneDAddMult{images/numeric/Poisson1D/cvg}{2}{5e-6}}
+	\end{minipage} \hfill
+	\begin{minipage}[t]{0.40\linewidth}
+		\vspace{8pt}
+		\textbf{Add} $\mathbb{P}_1$: order $2$%, as FEM $\mathbb{P}_1$
+
+		\vspace{4pt}
+		error $\div\,160$ vs.\ FEM $\mathbb{P}_1$
+
+		\vspace{12pt}
+		\textbf{Mult} $\mathbb{P}_1$: order $2$ %too
+
+		\vspace{4pt}
+		$M=3$: worse than Add
+
+		\vspace{4pt}
+		$M=100\approx$ Add
+	\end{minipage}
+\end{frame}
+
+\begin{frame}{1D elliptic problem: problem considered}
+	\appendixtarget{ell1d}
+	\textbf{Problem statement:} 1D advection-diffusion with Dirichlet BC:
+	\vspace{-5pt}
+	\begin{equation*}
+		\left\{
+		\begin{aligned}
+			\partial_x u-\frac{1}{\text{Pe}}\,\partial_{xx} u & = r, \; &  & \text{in } \; \Omega \times \mathcal{P},         \\
+			u                                                 & =0, \;  &  & \text{on } \; \partial\Omega \times \mathcal{P},
+		\end{aligned}
+		\right.
+	\end{equation*}
+
+	\vspace{-5pt}
+	with $\Omega=(0,1)$ and $\mathcal{P}=[1,2]\times[10,100]$ ($p=2$ parameters).
+
+	\vspace{4pt}
+	\textbf{Analytical solution:} $\bm{\mu}=(r,\text{Pe}) \in \mathcal{P}$
+
+	\vspace{-5pt}
+	\begin{equation*}
+		u(x,\bm{\mu})=r\left(x-\frac{e^{\text{Pe}\, x}-1}{e^{\text{Pe}}-1}\right) > 0 \quad \text{in } \Omega.
+	\end{equation*}
+
+	\vspace{-5pt}
+	Large Pe: \coloredonly<1>{boundary layer} at $x=1$, oscillations of the standard FEM.
+
+	\vspace{4pt}
+	\textbf{Parametric PINN training:} \\
+	MLP 5 layers (tanh - 40, 40, 40, 40, 40); Adam optimizer (20000 epochs - 5000 col. pts). \\
+	Exact Dirichlet BC in the PINN with the levelset $\varphi(x)=x(x-1)$.
+
+	\vspace{4pt}
+	\textbf{Enriched FEM:} $\mathbb{P}_1$, additive and multiplicative with $M=0$ ($u_\theta=0$ on $\partial\Omega$):\refappendix{bc}
+
+	\vspace{0pt}
+	\qquad strong BC: $p_h^\times=1$ on $\partial\Omega$; \qquad weak BC: $p_h^\times$ \coloredonly<1>{left free} on $\partial\Omega$.
+\end{frame}
+
+\begin{frame}{1D elliptic problem: online phase}
+	\setlength{\plotwidth}{0.44\textwidth}\setlength{\plotheight}{0.33\textwidth}
+	\vspace{-12pt}
+	\hfill $\bm{\mu}^{(2)}=(1.5, 90)$
+
+	\begin{minipage}[t]{0.54\linewidth}
+		\textbf{Relative $L^2$ error w.r.t.\ mesh size $h$:}
+		\vspace{4pt}
+
+		\makebox[\linewidth][c]{%
+			\cvgOneDMultBC{images/numeric/Elliptic1D/cvg}{2}{6e-5}}
+	\end{minipage} \hfill
+	\begin{minipage}[t]{0.40\linewidth}
+		\vspace{8pt}
+		\textbf{Add} $\mathbb{P}_1$: order $2$, error $\div\,1.3$ vs.\ FEM $\mathbb{P}_1$
+
+		\vspace{8pt}
+		\textbf{Mult strong} $\mathbb{P}_1$: order $1$ only
+
+		\vspace{8pt}
+		\textbf{Mult weak} $\mathbb{P}_1$: order $2$, error \coloredonly<1>{$\div\,116$} vs.\ FEM $\mathbb{P}_1$ \\
+		\footnotesize ($N=16$ nodes)
+
+		\vspace{14pt}
+		\small\textbf{Mean gain vs.\ FEM $\mathbb{P}_1$} \\
+		\footnotesize 50 instances of $\bm{\mu}$, $N=20$ nodes:
+
+		\vspace{4pt}
+		\small
+		\begin{tabular}{ccc}
+			\toprule
+			Add  & Mult strong & Mult weak           \\
+			\midrule
+			3.35 & 1.58        & \textcolor{hl}{186.72} \\
+			\bottomrule
+		\end{tabular}
+	\end{minipage}
+\end{frame}
+
+\begin{frame}{1D elliptic problem: solutions}
+	\vspace{-12pt}
+	\hfill $\bm{\mu}^{(2)}=(1.5, 90)$
+
+	\vspace{-8pt}
+	\textbf{PINN prior and its derivatives:}
+
+	\centering
+	\includegraphics[width=0.74\linewidth]{images/numeric/Elliptic1D/plots/mpl_solutions_and_errors_PINN.pdf}
+
+	\raggedright
+	\vspace{0pt}
+	\begin{minipage}[t]{0.42\linewidth}
+		\vspace{0pt}
+		\textbf{Enriched solutions} ($\mathbb{P}_1$, $N=16$ nodes):
+
+		\includegraphics[width=\linewidth]{images/numeric/Elliptic1D/plots/mpl_solutions_allP1.pdf}
+	\end{minipage} \hfill
+	\begin{minipage}[t]{0.52\linewidth}
+		\vspace{20pt}
+		PINN: smooth, \coloredonly<1>{misses the boundary layer}
+
+		\vspace{4pt}
+		but $u_\theta\approx c\,u$ \;$\Rightarrow$\; suits Mult
+
+		\vspace{10pt}
+		Add, Mult strong: oscillations (as FEM)
+
+		\vspace{4pt}
+		Mult weak: \coloredonly<1>{no oscillation}
+	\end{minipage}
+\end{frame}
+
+\section{Additional details}
+
+\subsection{Boundary conditions}
+
+\begin{frame}{General Dirichlet boundary conditions}
+	\appendixtarget{bc}
+	\textbf{Problem:} $u=g$ on $\Gamma$, with $u_\theta$ the PINN prior.
+
+	\vspace{6pt}
+	\textbf{Additive approach:}
+	\vspace{-3pt}
+	\[
+		p_h^+=g-u_\theta \quad\text{on } \Gamma.
+	\]
+	\vspace{-14pt}
+
+	Homogeneous as soon as $u_\theta$ is exact on $\Gamma$ (\coloredonly<1>{exact BC in the PINN}).
+
+	\vspace{6pt}
+	\textbf{Multiplicative approach} ($u_{h,\theta}^\times=u_{\theta,M}\,p_h^\times-M$, $u_{\theta,M}=u_\theta+M$):
+	\vspace{-3pt}
+	\begin{align*}
+		\text{standard PINN:} \quad      & p_h^\times=\frac{g+M}{u_{\theta,M}} \quad\text{on } \Gamma, \\
+		\text{PINN with exact BC:} \quad & p_h^\times=1 \quad\text{on } \Gamma.
+	\end{align*}
+	\vspace{-14pt}
+
+	Homogeneous case: $M=0$ possible, $p_h^\times$ left free (\coloredonly<1>{more freedom} for the derivatives at the boundary).
+
+	% \vspace{6pt}
+	% \textbf{Curved boundaries} (disk, $k>2$): the prior is not exact on $\partial\Omega_h$; in the tests, $g=u$ on $\partial\Omega_h$.
+\end{frame}
+
+\subsection{Numerical results}
+
+\begin{frame}{PINN training: 2D and 3D Poisson}
+	\appendixtarget{pinntrain}
+	\textbf{Dirichlet BC imposed exactly} (level-set $\varphi$):
+	\vspace{-5pt}
+	\begin{equation*}
+		u_\theta(\bm{x},\bm{\mu})=\varphi(\bm{x})\,w_\theta(\bm{x},\bm{\mu}), \qquad \varphi(\bm{x})=\prod_{i=1}^{d}(x_i+0.5\pi)(x_i-0.5\pi).
+	\end{equation*}
+
+	\vspace{4pt}
+	\textbf{Network and training} (residual loss only):
+
+	\vspace{6pt}
+	{\centering
+		\begin{tabular}{lcc}
+			\toprule
+			                   & \textbf{2D Poisson}            & \textbf{3D Poisson}            \\
+			\midrule
+			Network            & MLP 40, 60, 60, 60, 40 (sine)  & MLP 40, 60, 60, 60, 40 (tanh)  \\
+			Collocation points & 6000                           & 40000                          \\
+			Optimizer          & Adam, then LBFGS at epoch 1000 & Adam, then LBFGS at epoch 2000 \\
+			Epochs             & 5000                           & 5000                           \\
+			Learning rate      & $1.7\cdot10^{-2}$ (decay 0.99) & $1.7\cdot10^{-2}$              \\
+			Training time      & --                             & 12 min (NVIDIA RTX 2000)       \\
+			\bottomrule
+		\end{tabular}\par}
+\end{frame}
+
+% \begin{frame}{Multiplicative gain constants}
+% 	\appendixtarget{gain}
+% 	\textbf{Additive:}
+% 	\vspace{-3pt}
+% 	\[
+% 		C_{\text{gain}}^{+}=\frac{| u-u_{\theta} |_{H^{s+1}}}{| u |_{H^{s+1}}}
+% 	\]
+% 	\vspace{-4pt}
+
+% 	\textbf{Multiplicative} ($1\leqslant s\leqslant k$, $s=k$ in the main slides):
+% 	\vspace{-3pt}
+% 	\begin{align*}
+% 		C_{\text{gain},H^1}^{\times,M} & = \left| \frac{u_M}{u_{\theta,M}} \right|_{H^{s+1}} \frac{\| u_{\theta,M}\|_{W^{1,\infty}}}{| u |_{H^{s+1}}}, \\
+% 		C_{\text{gain},L^2}^{\times,M} & = C_{\theta,M}\left| \frac{u_M}{u_{\theta,M}} \right|_{H^{s+1}} \frac{\| u_{\theta,M}\|_{W^{1,\infty}}^2}{| u |_{H^{s+1}}},
+% 	\end{align*}
+% 	\vspace{-14pt}
+
+% 	\[
+% 		C_{\theta,M}=\|u_{\theta,M}^{-1}\|_{L^{\infty}}+2|u_{\theta,M}^{-1}|_{W^{1,\infty}}+|u_{\theta,M}^{-1}|_{W^{2,\infty}}.
+% 	\]
+% 	\vspace{-14pt}
+
+% 	\textbf{Limit:} $C_{\text{gain},H^1}^{\times,M}$ and $C_{\text{gain},L^2}^{\times,M}$ $\underset{M\to\infty}{\longrightarrow}$ \coloredonly<1>{$C_{\text{gain}}^{+}$} (since $M\,C_{\theta,M}\to 1$).
+% \end{frame}
+
+\section{Extra results}
+
+\subsection{Anisotropic 2D}
+
+\begin{frame}{Anisotropic 2D: problem considered}
+	\appendixtarget{aniso}
+	\setlength{\plotwidth}{0.38\textwidth}\setlength{\plotheight}{0.27\textwidth}
+	\textbf{Test case:} $-\text{div}(D\nabla u)=f$ on $\Omega=(0,1)^2$, $u=0$ on $\partial\Omega$, $\bm{\mu}=(\mu_1,\mu_2,\epsilon,\sigma)\in[0.4,0.6]^2\times[0.01,1]\times[0.1,0.8]$.
+
+	\vspace{-4pt}
+	\[
+		f=\exp\left(-\frac{(x_1-\mu_1)^2+(x_2-\mu_2)^2}{0.025\sigma^2}\right), \qquad
+		D=\begin{pmatrix}
+			\epsilon x_1^2+x_2^2 & (\epsilon-1)x_1x_2   \\
+			(\epsilon-1)x_1x_2   & x_1^2+\epsilon x_2^2
+		\end{pmatrix}
+	\]
+
+	\vspace{-2pt}
+	\textbf{Anisotropy:} eigenvalues $x_1^2+x_2^2$ and $\epsilon\,(x_1^2+x_2^2)$, stronger as $\epsilon$ decreases.
+
+	\vspace{6pt}
+	\textbf{Parametric PINN:} MLP $(40,60,60,60,40)$, tanh; Adam, $15000$ epochs, $8000$ col. pts; exact Dirichlet BC (level-set).
+
+	\vspace{6pt}
+	\textbf{Reference:} no analytical solution, FEM $\mathbb{P}_3$ on $N_\text{ref}=1000$.
+\end{frame}
+
+\begin{frame}{Anisotropic 2D: online phase}
+	\setlength{\plotwidth}{0.38\textwidth}\setlength{\plotheight}{0.27\textwidth}
+	\begin{minipage}[t]{0.50\linewidth}
+		\vspace{0pt}
+		{\centering
+			\textbf{$L^2$ error, $\bm{\mu}^{(1)}=(0.51,0.54,0.52,0.55)$}
+
+			\vspace{-2pt}
+			\cvgFEMCorrAlldeg{images/numeric/Anisotropic2D/cvg/FEM_case3_v1_param1.csv}{images/numeric/Anisotropic2D/cvg/Corr_case3_v1_param1.csv}{1e-9}{false}}
+	\end{minipage} \hfill \begin{minipage}[t]{0.46\linewidth}
+		\vspace{0pt}
+		\only<2->{%
+		\small
+		\textbf{Gains over FEM:} $\|u-u_h\|_{L^2}/\|u-u_{h,\theta}^+\|_{L^2}$
+
+		\vspace{2pt}
+		$N_\mu=50$ parameters, $N=20$.
+
+		\vspace{4pt}
+		\centering
+		\GainsTableAlldeg{images/numeric/Anisotropic2D/gains/gains_table_case3_firstN.csv}
+		}
+	\end{minipage}
+
+	\vspace{4pt}
+	\blk*{3}{%
+		\textcolor{darkred}{\textbf{Smaller gains:}} the prior is less accurate on highly anisotropic problems.
+	}
+\end{frame}
+
+\begin{frame}{Anisotropic 2D: solutions and errors}
+	\centering
+	\includegraphics[width=\linewidth]{images/numeric/Anisotropic2D/plots/standalone_solutions.pdf}
+
+	\vspace{4pt}
+	\includegraphics[width=0.5\linewidth]{images/numeric/Anisotropic2D/plots/standalone_errors.pdf}
+
+	\vspace{2pt}
+	$\bm{\mu}^{(3)}=(0.46,0.52,0.05,0.12)$ \quad {\small($k=2$, $N=16$)}
+\end{frame}
+
+\subsection{Annulus 2D}
+
+\begin{frame}{Poisson on an annulus: problem considered\myfootcite{Sukumar2022}}
+	\appendixtarget{annulus}
+	\textbf{Test case:} $-\Delta u=f=0$ on $\Omega=\{0.25<\|\bm{x}\|<1\}$, $\bm{\mu}=\mu_1\in[2.4,2.6]$.
+
+	\vspace{-6pt}
+	\[
+		\left\{
+		\begin{aligned}
+			u                                       & = g,   &  & \text{on } \Gamma_E \text{ (outer circle)}, \\
+			\smash{\frac{\partial u}{\partial n}}+u & = g_R, &  & \text{on } \Gamma_I \text{ (hole)},
+		\end{aligned}
+		\right.
+	\]
+
+	\vspace{4pt}
+	\[
+		u(\bm{x},\bm{\mu})=1-\frac{\ln\big(\mu_1\|\bm{x}\|\big)}{\ln(4)}, \quad g=1-\frac{\ln(\mu_1)}{\ln(4)}, \quad g_R=2+\frac{4-\ln(\mu_1)}{\ln(4)}
+	\]
+
+	\vspace{-4pt}
+	\textbf{Parametric PINN:} MLP $5\times 40$, tanh; $4000$ epochs, $6000$ col. pts; \coloredonly<1>{mixed BC exact} + Sobolev training.
+
+	\vspace{6pt}
+	\textbf{Boundary conditions depend on $\bm{\mu}$:} harder than the previous cases.
+\end{frame}
+
+\begin{frame}{Poisson on an annulus: online phase}
+	\setlength{\plotwidth}{0.38\textwidth}\setlength{\plotheight}{0.27\textwidth}
+	\begin{minipage}[t]{0.50\linewidth}
+		\vspace{0pt}
+		{\centering
+			\textbf{$L^2$ error, $\bm{\mu}^{(1)}=2.51$}
+
+			\vspace{-2pt}
+			\cvgFEMCorrAlldeg{images/numeric/Annulus2D/cvg/FEM_case5_v2_param1.csv}{images/numeric/Annulus2D/cvg/Corr_case5_v2_param1.csv}{1e-10}{false}}
+	\end{minipage} \hfill \begin{minipage}[t]{0.46\linewidth}
+		\vspace{0pt}
+		\only<2->{%
+		\small
+		\textbf{Gains over FEM:} $\|u-u_h\|_{L^2}/\|u-u_{h,\theta}^+\|_{L^2}$
+
+		\vspace{2pt}
+		$N_\mu=50$ parameters, $h=1.33\cdot 10^{-1}$.
+
+		\vspace{4pt}
+		\centering
+		\GainsTableAlldeg{images/numeric/Annulus2D/gains/Tab_stats_case5_v2_firstN.csv}
+		}
+	\end{minipage}
+\end{frame}
+
+\begin{frame}{Poisson on an annulus: solutions and errors}
+	\centering
+	\includegraphics[width=\linewidth]{images/numeric/Annulus2D/plots/standalone_solutions.pdf}
+
+	\vspace{4pt}
+	\includegraphics[width=0.5\linewidth]{images/numeric/Annulus2D/plots/standalone_errors.pdf}
+
+	\vspace{2pt}
+	$\bm{\mu}^{(1)}=2.51$ \quad {\small($k=1$, $h=1.67\cdot 10^{-1}$)}
+\end{frame}
+
+% 2D Navier--Stokes : support de questions pour les deux slides de résultats du corps (« Beyond the elliptic framework »,
+% « Why does the gain drop? ») ; repris de l'annexe de 2026_07_03 et de 2025_07_15, notations du manuscrit
+% (enriched_fem/numerical_results/navierstokes2D.tex : pression P, x = (x_1, x_2), e_2, g_0, correction p_h^+, espaces X_h)
+\sectiontarget{ns}
+\section{2D Navier--Stokes}
+
+\subsection{Problem and PINN prior}
+
+\begin{frame}{Heated cavity test case\myfootcite{Davis1983}}
+	\appendixtarget{nspb}
+	\textbf{Stationary incompressible Navier--Stokes + heat equation (Boussinesq):}
+
+	\vspace{2pt}
+	Find $\bm{U}=(\bm{u},P,T)$ (velocity, pressure, temperature) such that
+	\vspace{-4pt}
+	\begin{equation*}
+		\left\{
+		\begin{aligned}
+			 & (\bm{u}\cdot\nabla)\bm{u} + \nabla P - \nu \Delta \bm{u} - g_0\,(0.1\,T + 1)\,\bm{e}_2 = \bm{0} &  & \text{in } \Omega, \quad &  & \text{\small (momentum)}          \\
+			 & \nabla \cdot \bm{u} = 0                                                                         &  & \text{in } \Omega, \quad &  & \text{\small (incompressibility)} \\
+			 & \bm{u}\cdot\nabla T - k_f \Delta T = 0                                                          &  & \text{in } \Omega, \quad &  & \text{\small (energy)}
+		\end{aligned}
+		\right.
+	\end{equation*}
+
+	\vspace{-4pt}
+	with $\Omega=(-1,1)^2$, $g_0=9.81$, $\bm{e}_2=(0,1)$ and $\bm{\mu}=(\nu,k_f)\in\mathcal{P}=[0.01,0.1]^2$ (viscosity, thermal conductivity).
+
+	\vspace{6pt}
+	\textbf{Boundary conditions:} \; $\bm{u}=\bm{0}$ on $\Gamma$, \quad $T=\pm 1$ on $\{x_1=\mp 1\}$, \quad $\dfrac{\partial T}{\partial n}=0$ on $\Gamma_\text{ad}$ (top and bottom walls)
+
+	\vspace{6pt}
+	\textbf{Rayleigh number:} $Ra\nearrow$ when $\bm{\mu}\searrow$ (convection-dominated flow)
+
+	\vspace{2pt}
+	$\bm{\mu}^{(1)}=(0.1,0.1)$, \; $\bm{\mu}^{(2)}=(0.05,0.05)$, \; $\bm{\mu}^{(3)}=(0.01,0.01)$ \quad (low, medium, high $Ra$)
+
+	\vspace{6pt}
+	\textbf{Reference solution:} standard FEM, $\mathbb{P}_3^2\times\mathbb{P}_2\times\mathbb{P}_3$, over-refined mesh ($h\approx 7\cdot 10^{-3}$)
+\end{frame}
+
+\begin{frame}{Parametric PINN: architecture\myfootcite{CoulaudLeDuvigneau2024,Sukumar2022}}
+	\textbf{Parametric network:} $\bm{U}_\theta=(\bm{u}_\theta,P_\theta,T_\theta)$, input $(\bm{x},\bm{\mu})\in\Omega\times\mathcal{P}$, MLP $(40,60,60,60,40)$, sine activation
+
+	\vspace{4pt}
+	{\centering\includegraphics[width=0.48\linewidth]{images/numeric/NavierStokes2D/plots/network.pdf}\par}
+
+	\vspace{4pt}
+	\textbf{Dirichlet BC imposed exactly} (post-processing)\textbf{:}
+	\vspace{-4pt}
+	\begin{equation*}
+		\varphi_1(\bm{x})=(x_1-1)(x_1+1)(x_2-1)(x_2+1), \quad \varphi_2(\bm{x})=(x_1-1)(x_1+1), \quad g(\bm{x})=1-(x_1+1)
+	\end{equation*}
+
+	\vspace{-4pt}
+	$\varphi_1$: no-slip on $\bm{u}_\theta$, \quad $\varphi_2$ and $g$: $T_\theta=\pm1$ on $\{x_1=\mp1\}$, \quad $P_\theta$ free, \quad adiabatic BC in the loss
+\end{frame}
+
+\begin{frame}{Parametric PINN: training}
+	\textbf{Loss:} \; $\theta^\star = \argmin_{\theta}\big( \omega_\text{mom}\, \mathcal{J}_\text{mom}(\theta) + \omega_\text{inc}\, \mathcal{J}_\text{inc}(\theta) + \omega_\text{ener}\, \mathcal{J}_\text{ener}(\theta) + \omega_\text{ad}\, \mathcal{J}_\text{ad}(\theta) \big)$
+
+	\vspace{4pt}
+	\begin{minipage}[t]{0.63\linewidth}
+		\vspace{0pt}
+		\small
+		\begin{align*}
+			\mathcal{J}_\text{mom}(\theta)  & = \int_{\mathcal{P}}\int_\Omega \big| (\bm{u}_\theta\cdot\nabla)\bm{u}_\theta + \nabla P_\theta - \nu \Delta \bm{u}_\theta - g_0\,(0.1\,T_\theta + 1)\,\bm{e}_2 \big|^2 \\
+			\mathcal{J}_\text{inc}(\theta)  & = \int_{\mathcal{P}}\int_\Omega \big| \nabla \cdot \bm{u}_\theta \big|^2                                                                                                \\
+			\mathcal{J}_\text{ener}(\theta) & = \int_{\mathcal{P}}\int_\Omega \big| \bm{u}_\theta\cdot\nabla T_\theta - k_f \Delta T_\theta \big|^2                                                                   \\
+			\mathcal{J}_\text{ad}(\theta)   & = \int_{\mathcal{P}}\int_{\Gamma_\text{ad}} \Big| \frac{\partial T_\theta}{\partial n} \Big|^2
+		\end{align*}
+
+		\vspace{2pt}
+		\normalsize
+		\textbf{Weights:} $\omega_\text{mom}=\omega_\text{inc}=\omega_\text{ener}=1$, $\omega_\text{ad}=2$
+
+		\vspace{2pt}
+		\textbf{Training:} 10\,000 epochs (Adam, LBFGS after 3\,000), Monte Carlo
+
+		\hspace{42pt}40\,000 collocation points, 30\,000 boundary points
+	\end{minipage}\hfill
+	\begin{minipage}[t]{0.34\linewidth}
+		\vspace{0pt}
+		\centering
+		\includegraphics[width=\linewidth]{images/numeric/NavierStokes2D/plots/mpl_loss.pdf}
+	\end{minipage}
+\end{frame}
+
+\begin{frame}{Reference solutions and prior errors}
+	\appendixtarget{nsprior}
+	\centering
+	\only<1>{$\bm{\mu}^{(1)}=(0.1,0.1)$, low $Ra$}\only<2>{$\bm{\mu}^{(2)}=(0.05,0.05)$, medium $Ra$}\only<3>{$\bm{\mu}^{(3)}=(0.01,0.01)$, high $Ra$}
+
+	\vspace{2pt}
+	\raggedright\textbf{Reference solution $\bm{U}^{(j)}$:}\par
+	\centering
+	\only<1>{\includegraphics[width=0.78\linewidth]{images/numeric/NavierStokes2D/plots/mpl_uref_1.pdf}}%
+	\only<2>{\includegraphics[width=0.78\linewidth]{images/numeric/NavierStokes2D/plots/mpl_uref_2.pdf}}%
+	\only<3>{\includegraphics[width=0.78\linewidth]{images/numeric/NavierStokes2D/plots/mpl_uref_3.pdf}}
+
+	\vspace{2pt}
+	\raggedright\textbf{Prior error $\bm{U}^{(j)}-\bm{U}_\theta^{(j)}$:}\par
+	\centering
+	\only<1>{\includegraphics[width=0.64\linewidth]{images/numeric/NavierStokes2D/plots/mpl_pinn_error_1.pdf}}%
+	\only<2>{\includegraphics[width=0.64\linewidth]{images/numeric/NavierStokes2D/plots/mpl_pinn_error_2.pdf}}%
+	\only<3>{\includegraphics[width=0.64\linewidth]{images/numeric/NavierStokes2D/plots/mpl_pinn_error_3.pdf}}
+\end{frame}
+
+\subsection{Additive approach}
+
+\begin{frame}{Additive approach for Navier--Stokes}
+	\textbf{Taylor--Hood space\myfootcite{TaylorHood1973}:} \; $X_h=[V_h^0]^2\times Q_h\times W_h$ \quad ($\mathbb{P}_2$, $\mathbb{P}_1$, $\mathbb{P}_2$), \quad $X_h^0=[V_h^0]^2\times Q_h\times W_h^0$
+
+	\vspace{4pt}
+	\textbf{Enriched space:} \;
+	\fcolorbox{orange}{white}{$X_h^+ = \left\{ \bm{U}_h^+ = \textcolor{darkred}{\bm{U}_\theta} + \bm{p}_h^+, \;\; \bm{p}_h^+ \in X_h^0 \right\}$}
+	\quad with $\bm{p}_h^+=(\textcolor{Cyan}{\bm{p}_{h,\bm{u}}^+},\textcolor{blue}{p_{h,P}^+},\textcolor{ForestGreen}{p_{h,T}^+})$
+
+	\vspace{4pt}
+	\textbf{Weak problem:} find $\bm{p}_h^+\in X_h^0$ such that, $\forall (\bm{v}_h,q_h,w_h)\in X_h^0$,
+
+	\vspace{-6pt}
+	\footnotesize
+	\begin{equation*}
+		\begin{aligned}
+			 & \int_\Omega \big((\textcolor{darkred}{\bm{u}_\theta}\cdot\nabla)\textcolor{darkred}{\bm{u}_\theta} + (\textcolor{darkred}{\bm{u}_\theta}\cdot\nabla)\textcolor{Cyan}{\bm{p}_{h,\bm{u}}^+} + (\textcolor{Cyan}{\bm{p}_{h,\bm{u}}^+}\cdot\nabla)\textcolor{darkred}{\bm{u}_\theta} + (\textcolor{Cyan}{\bm{p}_{h,\bm{u}}^+}\cdot\nabla)\textcolor{Cyan}{\bm{p}_{h,\bm{u}}^+}\big) \cdot \bm{v}_h                                 \\
+			 & \qquad + \nu\int_\Omega \big(\nabla \textcolor{darkred}{\bm{u}_\theta} + \nabla \textcolor{Cyan}{\bm{p}_{h,\bm{u}}^+}\big) : \nabla \bm{v}_h - \int_\Omega \big(\textcolor{darkred}{P_\theta}+\textcolor{blue}{p_{h,P}^+}\big) \, \nabla\cdot\bm{v}_h                                                                                                                                                                          \\
+			 & \qquad - g_0\int_\Omega \big(1+0.1\,(\textcolor{darkred}{T_\theta}+\textcolor{ForestGreen}{p_{h,T}^+})\big)\, \bm{e}_2 \cdot \bm{v}_h = 0,                                                                                                                                                                                                                                                     &  & \text{(momentum)}          \\
+			 & \int_\Omega q_h \, \big(\nabla \cdot \textcolor{darkred}{\bm{u}_\theta} + \nabla \cdot \textcolor{Cyan}{\bm{p}_{h,\bm{u}}^+}\big) + 10^{-4}\int_\Omega q_h \, (\textcolor{darkred}{P_\theta}+\textcolor{blue}{p_{h,P}^+}) = 0,                                                                                                                                                                 &  & \text{(incompressibility)} \\
+			 & \int_\Omega \big(\textcolor{darkred}{\bm{u}_\theta}\cdot\nabla \textcolor{darkred}{T_\theta} + \textcolor{darkred}{\bm{u}_\theta}\cdot\nabla \textcolor{ForestGreen}{p_{h,T}^+} + \textcolor{Cyan}{\bm{p}_{h,\bm{u}}^+}\cdot\nabla \textcolor{darkred}{T_\theta} + \textcolor{Cyan}{\bm{p}_{h,\bm{u}}^+}\cdot\nabla \textcolor{ForestGreen}{p_{h,T}^+}\big) \, w_h                                                             \\
+			 & \qquad + k_f \int_\Omega \big(\nabla \textcolor{darkred}{T_\theta} + \nabla \textcolor{ForestGreen}{p_{h,T}^+}\big) \cdot \nabla w_h = 0.                                                                                                                                                                                                                                                      &  & \text{(energy)}
+		\end{aligned}
+	\end{equation*}
+\end{frame}
+
+\begin{frame}{Newton solver and initialization}
+	\textbf{Standard FEM:} \; solve $F(\bm{\beta}_h)=0$ by Newton, two initializations:
+
+	\vspace{2pt}
+	\quad natural: \; $\bm{\beta}_h^{(0)}=(\bm{0},\bm{0},0,\bm{T}_0)$, \; $(\bm{T}_0)_i=g(\bm{x}^{(i)})$
+
+	\quad PINN\myfootcite{Odot2022,Aghili2025}: \; $\big(\bm{\beta}_h^{(0)}\big)_i=\bm{U}_\theta(\bm{x}^{(i)},\bm{\mu})$
+
+	\vspace{8pt}
+	\textbf{Additive approach:} \; solve $F_\theta(\bm{\beta}_h^+)=0$ by Newton, from $\bm{\beta}_h^{+,(0)}=\bm{0}$ \; (small correction $\Rightarrow$ few iterations)
+
+	\vspace{8pt}
+	\textbf{Link:} if $\bm{U}_\theta$ is interpolated exactly in $X_h$ (dofs $\bm{U}_{\theta,h}$),
+	\vspace{-4pt}
+	\begin{equation*}
+		F_\theta(\bm{\beta}_h^+) = F\big(\bm{U}_{\theta,h}+\bm{\beta}_h^+\big)
+		\quad\Rightarrow\quad
+		\text{additive approach} = \text{FEM with PINN initialization}
+	\end{equation*}
+
+	\vspace{-2pt}
+	(Newton is invariant under this affine change of variable)
+
+	\vspace{8pt}
+	$\Rightarrow$ $\bm{U}_\theta$ interpolated at a \coloredonly<1>{higher degree} than $X_h$ (as in the scalar case)
+\end{frame}
+
+\subsection{Results}
+
+\begin{frame}{Error estimates: all components}
+	\appendixtarget{nsres}
+	\setlength{\plotwidth}{0.36\textwidth}\setlength{\plotheight}{0.25\textwidth}
+	\only<1>{$\bm{\mu}^{(1)}=(0.1,0.1)$, low $Ra$}\only<2>{$\bm{\mu}^{(2)}=(0.05,0.05)$, medium $Ra$}\only<3>{$\bm{\mu}^{(3)}=(0.01,0.01)$, high $Ra$} \; -- \; relative $L^2$ error w.r.t.\ $h$:
+
+	\vspace{2pt}
+	\def\nsdir{images/numeric/NavierStokes2D/cvg}
+	\only<1>{%
+		\begin{minipage}[t]{0.325\linewidth}\vspace{0pt}\centering\cvgNS[$u_1$]{\nsdir/FEM_case4_v2_param1.csv}{\nsdir/FEMNet_case4_v2_param1.csv}{\nsdir/ADD_case4_v2_param1.csv}{err_U_1}{1e-6}\end{minipage}\hfill
+		\begin{minipage}[t]{0.325\linewidth}\vspace{0pt}\centering\cvgNS[$u_2$]{\nsdir/FEM_case4_v2_param1.csv}{\nsdir/FEMNet_case4_v2_param1.csv}{\nsdir/ADD_case4_v2_param1.csv}{err_U_2}{1e-6}\end{minipage}\hfill
+		\begin{minipage}[t]{0.325\linewidth}\vspace{0pt}\centering\cvgNS[$T$]{\nsdir/FEM_case4_v2_param1.csv}{\nsdir/FEMNet_case4_v2_param1.csv}{\nsdir/ADD_case4_v2_param1.csv}{err_T}{1e-7}\end{minipage}}%
+	\only<2>{%
+		\begin{minipage}[t]{0.325\linewidth}\vspace{0pt}\centering\cvgNS[$u_1$]{\nsdir/FEM_case4_v2_param4.csv}{\nsdir/FEMNet_case4_v2_param4.csv}{\nsdir/ADD_case4_v2_param4.csv}{err_U_1}{1e-6}\end{minipage}\hfill
+		\begin{minipage}[t]{0.325\linewidth}\vspace{0pt}\centering\cvgNS[$u_2$]{\nsdir/FEM_case4_v2_param4.csv}{\nsdir/FEMNet_case4_v2_param4.csv}{\nsdir/ADD_case4_v2_param4.csv}{err_U_2}{1e-6}\end{minipage}\hfill
+		\begin{minipage}[t]{0.325\linewidth}\vspace{0pt}\centering\cvgNS[$T$]{\nsdir/FEM_case4_v2_param4.csv}{\nsdir/FEMNet_case4_v2_param4.csv}{\nsdir/ADD_case4_v2_param4.csv}{err_T}{1e-7}\end{minipage}}%
+	\only<3>{%
+		\begin{minipage}[t]{0.325\linewidth}\vspace{0pt}\centering\cvgNS[$u_1$]{}{\nsdir/FEMNet_case4_v2_param9.csv}{\nsdir/ADD_case4_v2_param9.csv}{err_U_1}{5e-5}\end{minipage}\hfill
+		\begin{minipage}[t]{0.325\linewidth}\vspace{0pt}\centering\cvgNS[$u_2$]{}{\nsdir/FEMNet_case4_v2_param9.csv}{\nsdir/ADD_case4_v2_param9.csv}{err_U_2}{5e-5}\end{minipage}\hfill
+		\begin{minipage}[t]{0.325\linewidth}\vspace{0pt}\centering\cvgNS[$T$]{}{\nsdir/FEMNet_case4_v2_param9.csv}{\nsdir/ADD_case4_v2_param9.csv}{err_T}{1e-5}\end{minipage}}
+
+	\vspace{2pt}
+	{\centering\pgfplotslegendfromname{leg:ns}\par}
+
+	\vspace{6pt}
+	\textbf{Newton iterations} (over the 4 meshes): \;
+	\only<1>{FEM natural init 6, \; FEM PINN init 2--3, \; Add 2--3}%
+	\only<2>{FEM natural init 8--10 (fails for $N=16$), \; FEM PINN init 3, \; Add 3}%
+	\only<3>{FEM natural init fails on all meshes, \; FEM PINN init 5, \; Add 5}
+
+	\vspace{2pt}
+	Order 3 for all methods; same solution for both FEM initializations when Newton converges.
+\end{frame}

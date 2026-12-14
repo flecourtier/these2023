@@ -1,0 +1,59 @@
+%% Figure standalone : les deux hybridations en rangée, pour la slide de transition « From frozen prior to learned basis ».
+%% Page 1 : cadres en pointillés OFFLINE (perte + prior) / ONLINE (espace enrichi, solveur, sortie), comme le pipeline de la 1ère hybridation (images/contrib1/pipeline). Le réseau est nommé par son rôle : u_theta ≈ u (1ère), multiplicateur m_theta (2nde).
+%% Page 1 : 1ère hybridation (bleu) : perte PINN sous le réseau, réseau figé ensuite. Page 2 : 2nde (vert) : perte sous la solution, gradient qui remonte au réseau (pointillés).
+%% Même cadre et mêmes positions horizontales que images/contrib2/learnable_scheme ; macros communes dans images/hybscheme.sty.
+%% Compilation : à l'enregistrement dans VS Code (LaTeX Workshop, commentaire magique ci-dessous),
+%% ou images/build_fig.sh images/contrib2/transition/transition.tex
+% !TEX program = lualatex
+\documentclass[10pt,border=2pt,multi=tikzpicture]{standalone}
+
+\makeatletter\def\input@path{{../../}{../../../}}\makeatother % figpreamble.sty, hybscheme.sty (images/) et diapocolors.sty (racine)
+
+\usepackage{figpreamble}
+\usepackage{hybscheme}
+
+\hslargesize
+\makeatletter % \hs@font, \hs@rc... de hybscheme.sty
+
+% même étendue horizontale sur les deux pages (boîtes alignées d'une figure à l'autre) ; page 1 un peu plus haute (cadres hors ligne / en ligne)
+\newcommand{\framefig}{\useasboundingbox (-1.95,-1.55) rectangle (11.85,0.8);}
+\newcommand{\framefigphases}{\useasboundingbox (-1.95,-1.66) rectangle (11.85,0.92);}
+% page 1 : cadres hors ligne / en ligne (mêmes cadres et étiquettes que images/contrib1/pipeline)
+\newcommand{\phaseframe}[4]{\draw[hs@c, dashed, line width=1pt, rounded corners=4pt] (#1,-1.6) rectangle (#2,0.9);
+	\node[anchor=north west, inner sep=3pt, font=\hs@font, text=hs@d] at (#1,0.9) {\textbf{#3} (#4)};}
+% ossature commune : trois boîtes, sortie neutre vers la solution
+% perte sous le point #1, texte #2 (même hauteur sur les deux pages)
+\newcommand{\lossunder}[2]{%
+	\path (#1.center) ++(0,-1.2) coordinate (lc);
+	\node[draw=hs@c, fill=white, rounded corners=\hs@rc, line width=\hs@lw pt, minimum width=1.8cm, minimum height=\hs@ph cm, align=center, font=\hs@font, text=black] (l) at (lc) {#2};
+}
+\newcommand{\skeleton}[2]{% #1 : texte de la boîte du réseau, #2 : sortie
+	\hsbox{a}{0}{#1}
+	\hsbox{b}{3.3}{enriched space}
+	\hsbox{c}{6.6}{Galerkin solver}
+	\draw[hsarrow] (a) -- (b);
+	\draw[hsarrow] (b) -- (c);
+	\draw[hsneutral] (c.east) -- ++(2,0) coordinate (e);
+	\node[anchor=west, font=\hs@font, text=black, inner sep=3pt] (u) at (e) {$#2$};
+}
+
+\begin{document}
+
+\begin{tikzpicture}
+	\hybstyle{one}\framefigphases
+	\skeleton{neural prior\\[1pt]$u_\theta\approx u$}{u_{h,\theta}^{+/\times}}
+	\phaseframe{-1.9}{1.6}{OFFLINE}{once, all $\bm{\mu}$}
+	\phaseframe{1.75}{11.8}{ONLINE}{$\bm{\mu}$ fixed}
+	\lossunder{a}{PINN loss}
+	\draw[hsarrow] (l) -- (a) node[midway, right=2pt, font=\hs@font, text=hs@d] {train};
+\end{tikzpicture}
+
+\begin{tikzpicture}
+	\hybstyle{two}\framefig
+	\skeleton{neural network\\[1pt]multiplier $m_\theta$}{u_{h,\theta}}
+	\lossunder{u}{loss}
+	\draw[hsneutral] (u.south) -- (l.north);
+	\draw[hsdash] (l.west) -- node[midway, above=1pt, font=\hs@font, text=hs@d] {gradient} (a.south |- l.west) -- (a.south);
+\end{tikzpicture}
+
+\end{document}

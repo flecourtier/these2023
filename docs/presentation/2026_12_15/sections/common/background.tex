@@ -1,0 +1,125 @@
+\Section*{Galerkin approach}
+
+\begin{frame}{Continuous Galerkin (CG) method\myfootcite{Ern2004}}
+	\begin{minipage}[t]{0.62\linewidth}
+		Let $\mathcal{T}_h$ be a mesh of $\Omega$ and $V_h$ a continuous space of piecewise polynomials of degree $k$ on $\mathcal{T}_h$. Its basis functions $\phi_i$ are supported on the cells sharing the dof $i$.
+
+		\vspace{5pt}
+
+		For a \coloredonly<1>[accent]{fixed $\bm{\mu}\in\mathcal{P}$}, the discrete solution decomposes as
+		\vspace{-8pt}
+		\[
+			\coloredonly<1>[accent]{u_h(\bm{x},\bm{\mu})} = \sum_{i=1}^{N_\text{dofs}}\beta_i(\bm{\mu})\,\phi_i(\bm{x}).
+		\]
+	\end{minipage} \hfill \begin{minipage}[t]{0.36\linewidth}
+		\vspace{-20pt}
+		\centering
+		\includegraphics[page=2]{images/background/cg_basis/cg_basis.pdf}
+	\end{minipage}
+
+	\vspace{3pt}
+	\blk{2}{%
+		\textbf{Variational problem:} \quad Find $u_h\in V_h^0$ such that, $\forall v_h\in V_h^0$, $a(u_h,v_h;\coloredonly<2>[accent]{\bm{\mu}})=l(v_h;\coloredonly<2>[accent]{\bm{\mu}})=\int_\Omega f\,v_h$,
+
+		\vspace{-3pt}
+		\begin{equation*}
+			a(u_h,v_h;\coloredonly<2>[accent]{\bm{\mu}}) = \int_\Omega \Big(R\, u_h v_h + \bm{C}\cdot\nabla u_h\, v_h + \frac{1}{\text{Pe}} D\nabla u_h\cdot\nabla v_h\Big)
+		\end{equation*}
+		\vspace{-10pt}
+
+		with $V_h^0\subset V_h$ vanishing on $\Gamma$ (homogeneous Dirichlet condition).
+	}
+
+	\vspace{3pt}
+	\blk*{3}{%
+		\textbf{Linear system:}
+		\vspace{-6pt}
+		\[
+			\underset{\text{\footnotesize matrix}}{A_h(\coloredonly<3>[accent]{\bm{\mu}})}\;\underset{\text{\footnotesize dofs}}{\bm{\beta}_h(\coloredonly<3>[accent]{\bm{\mu}})}=\underset{\text{\footnotesize right-hand side}}{\bm{b}_h(\coloredonly<3>[accent]{\bm{\mu}})},
+			\qquad A_{ij}=a(\phi_j,\phi_i;\coloredonly<3>[accent]{\bm{\mu}}),\quad b_i=l(\phi_i;\coloredonly<3>[accent]{\bm{\mu}})
+		\]
+	}
+\end{frame}
+
+
+\Section*{Learning-based approaches}
+
+\begin{frame}{Physics-informed neural networks (PINNs)\myfootcite{Raissi2019}}
+	Let \coloredonly<1>[accent]{$u_\theta(\bm{x},\bm{\mu})$} be a neural network with weights $\theta$ and inputs $(\bm{x},\bm{\mu})\in\Omega\times\mathcal{P}$, approximating the solution $u$.
+
+	\vspace{7pt}
+	\blk*{2}{%
+		\textbf{Training:} \quad Find the weights $\theta^\star$ such that
+		\vspace{-3pt}
+		\begin{equation*}
+			\theta^\star = \argmin_\theta \big( \omega_r\,\mathcal{J}_r(\theta) + \omega_b\,\mathcal{J}_b(\theta) \big) \tag{$\mathrm{P}_\theta$},
+		\end{equation*}
+		with $\omega_r$ and $\omega_b$ the weights of the two loss terms, and
+
+		\begin{minipage}{0.7\linewidth}
+			\begin{equation*}
+				\begin{aligned}
+					\text{\textcolor<2>{darkred}{\footnotesize residual loss}} \;\; & {\color<2>{darkred}\fbox{\usebeamercolor[fg]{normal text}$\displaystyle \mathcal{J}_r(\theta) = \int_{\mathcal{P}}\int_\Omega \big|\mathcal{L}\big(u_\theta(\bm{x},\bm{\mu});\bm{x},\bm{\mu}\big)-f(\bm{x},\bm{\mu})\big|^2\,\mathrm{d}\bm{x}\,\mathrm{d}\bm{\mu}$,}} \\[4pt]
+					\text{\textcolor<2>{accent}{\footnotesize boundary loss}} \;\;  & {\color<2>{accent}\fbox{\usebeamercolor[fg]{normal text}$\displaystyle \mathcal{J}_b(\theta) = \int_{\mathcal{P}}\int_\Gamma \big|u_\theta(\bm{x},\bm{\mu})\big|^2\,\mathrm{d}\bm{x}\,\mathrm{d}\bm{\mu}$.}}
+				\end{aligned}
+			\end{equation*}
+		\end{minipage}
+
+		\vspace{7pt}
+		\textit{Quadrature:} Monte-Carlo method.
+	}
+
+	% réseau en bas à droite, hors flux du texte (ne décale rien) ; la lecture « dernière couche cachée = base » (ancien overlay 3) est passée sur la slide suivante « Basis functions: CG vs. neural network »
+	\begin{tikzpicture}[remember picture,overlay]
+		\node[anchor=south east,inner sep=0pt] at ([xshift=-0.5cm,yshift=0.75cm]current page.south east) {\includegraphics[page=1,width=5cm]{images/background/network/network.pdf}};
+	\end{tikzpicture}
+\end{frame}
+
+% comparaison des espaces d'approximation (demandée à la répétition) : overlay 1 = CG (chapeaux fixes), overlay 2 = réseau (dernière couche cachée = base apprise) + message
+% (courbes psi_j avant/après entraînement essayées puis retirées le 2026-12-01 : trop d'information ; figure images/background/pinn_basis/ gardée en réserve)
+\begin{frame}{Basis functions: CG vs. neural network}
+	% deux colonnes de même structure : en-tête, formule, figure dans une boîte de hauteur fixe (centrée verticalement), deux lignes de légende
+	\begin{minipage}[t]{0.42\linewidth}
+		\textbf{CG}
+
+		\vspace{3pt}
+		\centering
+		$u_h(\bm{x},\bm{\mu}) = \sum_{i}\beta_i(\bm{\mu})\,\phi_i(\bm{x})$
+
+		\vspace{4pt}
+		\begin{minipage}[c][3.6cm][c]{\linewidth}
+			\centering
+			\includegraphics[page=3]{images/background/cg_basis/cg_basis.pdf}
+		\end{minipage}
+
+		\vspace{4pt}
+		\raggedright
+		$\phi_i$: \coloredonly<1>{fixed} (mesh, degree $k$)
+
+		$\beta_i(\bm{\mu})$: linear system
+	\end{minipage}\hfill
+	\begin{minipage}[t]{0.56\linewidth}
+		\leavevmode\onslide<2->\textbf{Neural network}
+
+		\vspace{3pt}
+		\centering
+		$u_\theta(\bm{x},\bm{\mu}) = \sum_{i}\beta_i\,\psi_i^\theta(\bm{x},\bm{\mu})$
+
+		\vspace{4pt}
+		\begin{minipage}[c][3.6cm][c]{\linewidth}
+			\centering
+			\includegraphics[page=2,width=5cm]{images/background/network/network.pdf}
+		\end{minipage}
+
+		\vspace{4pt}
+		\raggedright
+		$\psi_i^\theta$: last hidden layer, \coloredonly<2>[accent]{learned}
+
+		$\beta_i$: output weights (affine layer), \coloredonly<2>[accent]{learned}
+	\end{minipage}
+
+	\vspace{8pt}
+	\only<2->{%
+		\makebox[\linewidth][c]{\fcolorbox{accent}{white}{\textbf{\textcolor{accent}{Basis and coefficients trained together: the space adapts to the solution}}}}
+	}
+\end{frame}

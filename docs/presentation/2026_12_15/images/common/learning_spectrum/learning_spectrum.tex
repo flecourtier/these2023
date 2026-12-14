@@ -1,0 +1,263 @@
+%% Figure standalone : spectre « ce qui est appris » (slide de perspectives finale, sections/common/conclusion.tex).
+%% Reprise fidèle du schéma fourni par l'encadrant (dessins, positions et textes mot pour mot), recoloriée (auteure, 2026-11-29) :
+%%   classique (rien d'appris) = gris neutre, contour clair ; appris (réseaux, coefficients) = orange (couleur lrn = accent), contour épais.
+%%   Colonne « a basis » (les deux hybridations y sont) : cadre coupé en diagonale, côtés gauche et haut en bleu (1st),
+%%   côtés droit et bas en vert (2nd), étiquettes « 1st » / « 2nd » en dessous ; gardé à la page 3 (identité, pas mise en avant).
+%%   Barre « What is learned » (gris -> orange) en haut ; barres « guarantees » / « inference speed » du bas retirées (2026-11-30).
+%%   En-têtes alignés sur une grille de deux lignes (une ligne seule est centrée entre les deux ; sous-titre sur la 2e ligne).
+%%   Géométrie relevée sur l'image de l'encadrant (boîte Space plus basse que la boîte Solver, cercle et matrice qui rétrécissent).
+%% Page 1 : les deux extrêmes (solveur classique, opérateur neuronal).
+%% Page 2 : + colonne « a basis » (cette thèse), cadre bleu / vert, étiquettes 1st / 2nd.
+%% Page 3 : toutes les colonnes intermédiaires.
+%% Même cadre sur les trois pages (\useasboundingbox).
+%% Compilation : à l'enregistrement dans VS Code (LaTeX Workshop, commentaire magique ci-dessous),
+%% ou images/build_fig.sh images/common/learning_spectrum/learning_spectrum.tex
+% !TEX program = lualatex
+\documentclass[10pt,border=2pt,multi=tikzpicture]{standalone}
+
+\makeatletter\def\input@path{{../../}{../../../}}\makeatother % figpreamble.sty (images/) et diapocolors.sty (racine)
+
+\usepackage{figpreamble}
+
+% couleur de ce qui est appris (réseaux, coefficients) : orange, demande de l'auteure (2026-11-29) ; le vert est réservé à la 2nde hybridation
+\colorlet{lrn}{accent}\colorlet{lrnlight}{accent!10}
+% couleur des dessins classiques (chapeaux, solveur)
+\colorlet{cls}{neutral!80}
+% bleu et vert du cadre « a basis » : versions plus franches de hybone / hybtwo, pour qu'ils se distinguent à petite taille (auteure, 2026-11-29)
+\colorlet{thesisone}{hybone!55!blue}
+\colorlet{greenpure}{green!70!black}\colorlet{thesistwo}{hybtwo!70!greenpure}
+
+% géométrie : abscisse du centre de la colonne #1 (0..6), demi-largeur des boîtes, ordonnées des deux rangées
+\newcommand{\cx}[1]{\fpeval{0.9+1.85*#1}}
+\def\hw{0.78}
+\def\spb{1.53}\def\spt{2.62}  % rangée Space : bas, haut
+\def\sob{0}\def\sot{1.3}      % rangée Solver : bas, haut
+% en-têtes : lignes de base de la 1re et de la 2e ligne, et d'une ligne seule
+\def\hla{3.2}\def\hlb{2.9}\def\hlm{3.05}
+
+\tikzset{
+	cbox/.style={draw=neutral!45, fill=neutral!4, rounded corners=3pt, line width=0.6pt},
+	lbox/.style={draw=lrn, fill=lrnlight, rounded corners=3pt, line width=1.2pt},
+	ico/.style={line width=0.75pt, line join=round},
+	link/.style={neutral, line width=0.6pt, -{Stealth[length=3pt]}},
+}
+
+% boîte classique / apprise : #1 abscisse du centre, #2 bas, #3 haut
+\newcommand{\cbox}[3]{\draw[cbox] (#1-\hw,#2) rectangle (#1+\hw,#3);}
+\newcommand{\lbox}[3]{\draw[lbox] (#1-\hw,#2) rectangle (#1+\hw,#3);}
+
+% chapeaux sur 6 nœuds (4 chapeaux intérieurs, comme l'original) : #1..#6 abscisses relatives, #7 hauteur, #8 couleur ; dans un scope décalé
+\newcommand{\hatsix}[8]{
+	\begin{scope}[#8, ico]
+		\draw (#1,0) -- (#6,0);
+		\draw (#1,0) -- (#2,#7) -- (#3,0)  (#2,0) -- (#3,#7) -- (#4,0)  (#3,0) -- (#4,#7) -- (#5,0)  (#4,0) -- (#5,#7) -- (#6,0);
+		\foreach \x in {#1,#2,#3,#4,#5,#6} \fill (\x,0) circle (1.3pt);
+	\end{scope}
+}
+% maillage uniforme : #1 x centre, #2 y de la base, #3 hauteur, #4 couleur
+\newcommand{\uhats}[4]{\begin{scope}[shift={(#1,#2)}]\hatsix{-0.62}{-0.372}{-0.124}{0.124}{0.372}{0.62}{#3}{#4}\end{scope}}
+
+% réseau dense horizontal : #1 x centre, #2 y centre, #3 écart entre couches, #4 écart entre neurones, #5 tailles des couches, #6 rayon
+\newcommand{\nn}[6]{
+	\begin{scope}[shift={(#1,#2)}]
+		\def\nnL{0}\foreach \n in {#5} {\pgfmathtruncatemacro{\t}{\nnL+1}\xdef\nnL{\t}}
+		\foreach \n [count=\k from 0, remember=\n as \np (initially 0)] in {#5} {
+			\ifnum\k>0
+				\foreach \i in {1,...,\n} \foreach \j in {1,...,\np}
+					\draw[lrn!55, line width=0.2pt] ({(\k-(\nnL-1)/2)*#3},{(\i-(\n+1)/2)*#4}) -- ({(\k-1-(\nnL-1)/2)*#3},{(\j-(\np+1)/2)*#4});
+			\fi
+		}
+		\foreach \n [count=\k from 0] in {#5} \foreach \i in {1,...,\n}
+			\fill[lrn] ({(\k-(\nnL-1)/2)*#3},{(\i-(\n+1)/2)*#4}) circle (#6);
+	\end{scope}
+}
+% réseau dans une petite boîte apprise (préconditionneur) : #1 x centre, #2 y centre
+\newcommand{\nnbox}[2]{
+	\draw[lbox, line width=1pt, fill=lrnlight!60!white] (#1-0.36,#2-0.155) rectangle (#1+0.36,#2+0.155);
+	\nn{#1}{#2}{0.17}{0.075}{2,3,3,2}{0.85pt}
+}
+
+% curseur appris (coefficient) : #1 x centre, #2 y, #3 position du bouton
+\newcommand{\slider}[3]{
+	\draw[lrn!35, line width=2.2pt, line cap=round] (#1-0.27,#2) -- (#1+0.27,#2);
+	\fill[lrn] (#1+#3,#2) circle (2.4pt);
+}
+
+% matrice creuse : bande de deux carrés par ligne (diagonale + sur-diagonale), comme l'original : #1 côté, #2 couleur
+\newcommand{\smat}[2]{
+	\draw[#2, line width=0.6pt, fill=white] (-#1/2,-#1/2) rectangle (#1/2,#1/2);
+	\pgfmathsetmacro{\c}{#1/8.4}
+	\foreach \k in {0,...,6} {
+		\fill[#2] ({-#1/2+(\k+0.25)*\c},{#1/2-(\k+1.25)*\c}) rectangle ++(0.92*\c,0.92*\c);
+		\fill[#2] ({-#1/2+(\k+1.25)*\c},{#1/2-(\k+1.25)*\c}) rectangle ++(0.92*\c,0.92*\c);
+	}
+}
+% solveur : boucle itérative (cercle fléché, ouvert en haut à droite) autour de la matrice : #1 x, #2 y, #3 rayon, #4 côté de la matrice
+\newcommand{\solver}[4]{
+	\begin{scope}[shift={(#1,#2)}]
+		\draw[cls, line width=1.1pt, -{Stealth[length=4pt]}] (65:#3) arc (65:-245:#3);
+		\smat{#4}{cls}
+	\end{scope}
+}
+
+% bases apprises (formes de l'original) : #1 x centre, #2 y de la base
+\newcommand{\bumps}[2]{
+	\begin{scope}[shift={(#1,#2)}, lrn, ico]
+		\draw (-0.62,0) -- (0.62,0);
+		\draw (-0.62,0) -- (-0.4,0.15) -- (-0.17,0);
+		\draw (-0.4,0) -- (-0.18,0.13) -- (0.02,0);
+		\draw[smooth] plot coordinates {(-0.15,0) (-0.02,0.09) (0.08,0.24) (0.15,0.28) (0.22,0.2) (0.32,0)};
+		\draw (0.16,0) -- (0.38,0.49) -- (0.6,0);
+	\end{scope}
+}
+% deux familles de bases (basis + PC + ...) : à gauche un pic puis des bosses qui décroissent, à droite l'inverse
+\newcommand{\twobumps}[2]{
+	\begin{scope}[shift={(#1,#2)}, lrn, ico]
+		\draw (-0.68,0) -- (-0.05,0);  \draw (0.05,0) -- (0.68,0);
+		\draw (-0.68,0) -- (-0.57,0.3) -- (-0.47,0);
+		\draw[smooth] plot coordinates {(-0.52,0) (-0.45,0.1) (-0.4,0.13) (-0.34,0.06) (-0.3,0)};
+		\draw (-0.34,0) -- (-0.25,0.07) -- (-0.17,0);
+		\draw (-0.2,0) -- (-0.12,0.04) -- (-0.05,0);
+		\draw (0.05,0) -- (0.12,0.04) -- (0.2,0);
+		\draw (0.17,0) -- (0.25,0.07) -- (0.34,0);
+		\draw[smooth] plot coordinates {(0.28,0) (0.35,0.08) (0.41,0.16) (0.46,0.11) (0.52,0)};
+		\draw (0.46,0) -- (0.57,0.3) -- (0.68,0);
+	\end{scope}
+}
+
+% en-têtes alignés : une ligne seule (#2), deux lignes (#2, #3), ou titre + sous-titre (#2, #3)
+\newcommand{\headone}[2]{\node[font=\footnotesize, text=black, anchor=base, inner sep=0pt] at (\cx{#1},\hlm) {#2};}
+\newcommand{\headtwo}[3]{
+	\node[font=\footnotesize, text=black, anchor=base, inner sep=0pt] at (\cx{#1},\hla) {#2};
+	\node[font=\footnotesize, text=black, anchor=base, inner sep=0pt] at (\cx{#1},\hlb) {#3};
+}
+\newcommand{\headsub}[3]{
+	\node[font=\footnotesize, text=black, anchor=base, inner sep=0pt] at (\cx{#1},\hla) {#2};
+	\node[font=\scriptsize, text=neutral!80, anchor=base, inner sep=0pt] at (\cx{#1},\hlb) {#3};
+}
+\newcommand{\vlink}[1]{\draw[link] (\cx{#1},\spb-0.02) -- (\cx{#1},\sot+0.02);}
+
+% --- les sept colonnes (positions relevées sur l'original) ---
+\newcommand{\colnothing}{
+	\headsub{0}{nothing}{classical solver}
+	\cbox{\cx{0}}{\spb}{\spt} \uhats{\cx{0}}{\spb+0.32}{0.43}{cls}
+	\vlink{0}
+	\cbox{\cx{0}}{\sob}{\sot} \solver{\cx{0}}{0.66}{0.5}{0.54}
+}
+\newcommand{\colcoeffs}{
+	\headtwo{1}{a few}{coefficients}
+	\cbox{\cx{1}}{\spb}{\spt} \uhats{\cx{1}}{\spb+0.45}{0.43}{cls} \slider{\cx{1}}{\spb+0.2}{0.13}
+	\vlink{1}
+	\cbox{\cx{1}}{\sob}{\sot} \solver{\cx{1}}{0.77}{0.42}{0.46}
+	\slider{\cx{1}-0.37}{0.17}{-0.13} \slider{\cx{1}+0.37}{0.17}{0.06}
+}
+\newcommand{\colprecond}{
+	\headtwo{2}{a precon-}{ditioner}
+	\cbox{\cx{2}}{\spb}{\spt} \uhats{\cx{2}}{\spb+0.32}{0.43}{cls}
+	\vlink{2}
+	\cbox{\cx{2}}{\sob}{\sot} \solver{\cx{2}}{0.73}{0.47}{0.52} \nnbox{\cx{2}}{0.22}
+}
+\newcommand{\colmesh}{
+	\headone{3}{a mesh}
+	\lbox{\cx{3}}{\spb}{\spt}
+	\begin{scope}[shift={(\cx{3},\spb+0.4)}]
+		\hatsix{-0.63}{-0.15}{0.19}{0.4}{0.52}{0.62}{0.42}{lrn}
+		\foreach \x in {-0.38,0.03,0.3} \draw[lrn, line width=0.6pt, -{Stealth[length=2.5pt]}] (\x-0.08,-0.14) -- (\x+0.09,-0.14);
+	\end{scope}
+	\vlink{3}
+	\cbox{\cx{3}}{\sob}{\sot} \solver{\cx{3}}{0.66}{0.4}{0.4}
+}
+\newcommand{\colbasis}{
+	\headone{4}{a basis}
+	\lbox{\cx{4}}{\spb}{\spt}
+	\nn{\cx{4}}{\spb+0.89}{0.2}{0.08}{1,3,3,1}{1pt}
+	\draw[lrn, line width=0.6pt, -{Stealth[length=2.5pt]}] (\cx{4},\spb+0.74) -- (\cx{4},\spb+0.6);
+	\bumps{\cx{4}}{\spb+0.13}
+	\vlink{4}
+	\cbox{\cx{4}}{\sob}{\sot} \solver{\cx{4}}{0.66}{0.32}{0.3}
+}
+\newcommand{\colmix}{
+	\headone{5}{basis + PC + \dots}
+	\lbox{\cx{5}}{\spb}{\spt}
+	\nn{\cx{5}}{\spb+0.86}{0.24}{0.08}{4,4,4,4,4,4}{0.95pt}
+	\draw[lrn, line width=0.6pt, -{Stealth[length=2.5pt]}] (\cx{5}-0.2,\spb+0.64) -- (\cx{5}-0.29,\spb+0.5);
+	\draw[lrn, line width=0.6pt, -{Stealth[length=2.5pt]}] (\cx{5}+0.2,\spb+0.64) -- (\cx{5}+0.29,\spb+0.5);
+	\twobumps{\cx{5}}{\spb+0.12}
+	\vlink{5}
+	\cbox{\cx{5}}{\sob}{\sot} \solver{\cx{5}}{0.92}{0.27}{0.24} \nnbox{\cx{5}}{0.5}
+	\slider{\cx{5}-0.37}{0.16}{0.1} \slider{\cx{5}+0.37}{0.16}{-0.06}
+}
+\newcommand{\coleverything}{
+	\headsub{6}{everything}{neural operator}
+	\lbox{\cx{6}}{\sob}{\spt}
+	\begin{scope}[shift={(\cx{6},{(\sob+\spt)/2})}, rotate=-90]
+		\nn{0}{0}{0.27}{0.27}{3,4,5,5,5,5,4,3}{1.6pt}
+	\end{scope}
+}
+
+% --- partie commune : cadre, barre « What is learned », étiquettes des rangées, barres garanties / vitesse ---
+% textes repris mot pour mot du schéma de l'encadrant (demande de l'auteure, 2026-11-29)
+\newcommand{\common}{
+	\useasboundingbox (-0.5,-0.5) rectangle (12.85,4.2);
+	% en haut : « What is learned », barre dégradée gris -> orange, une graduation par colonne
+	\node[font=\footnotesize, text=black, anchor=base west, inner sep=0pt] at (0.12,3.95) {What is learned?};
+	\shade[left color=neutral!25, right color=lrn!35] (0.12,3.67) rectangle (12.78,3.81);
+	\draw[neutral!70, line width=0.4pt] (0.12,3.67) rectangle (12.78,3.81);
+	\foreach \i in {0,...,6} \draw[neutral!70, line width=0.4pt] (\cx{\i},3.67) -- (\cx{\i},3.6);
+	\node[font=\footnotesize, text=neutral, rotate=90] at (-0.2,{(\spb+\spt)/2}) {Space};
+	\node[font=\footnotesize, text=neutral, rotate=90] at (-0.2,{(\sob+\sot)/2}) {Solver};
+	% barres « guarantees » / « inference speed » retirées (auteure, 2026-11-30) : les deux hybridations sont dans la même colonne
+	% avec des garanties différentes, la position sur ces barres serait trompeuse ; « What is learned » porte seul l'idée
+}
+
+% cadre « cette thèse » autour de la colonne « a basis » : rectangle coupé selon sa diagonale (coin bas gauche - coin haut droit),
+% moitié gauche + haut en bleu (1st), moitié droite + bas en vert (2nd) ; étiquettes en dessous
+\newcommand{\thesis}{
+	\coordinate (tA) at (\cx{4}-\hw-0.08,\sob-0.08);
+	\coordinate (tB) at (\cx{4}+\hw+0.08,3.48);
+	\coordinate (tP) at ($(tA)!-0.5!(tB)$);
+	\coordinate (tQ) at ($(tA)!1.5!(tB)$);
+	\begin{scope}
+		\clip (tP) -- (tQ) -- (tP |- tQ) -- cycle;
+		\draw[thesisone, line width=1.4pt, rounded corners=4pt] (tA) rectangle (tB);
+	\end{scope}
+	\begin{scope}
+		\clip (tP) -- (tQ) -- (tQ |- tP) -- cycle;
+		\draw[thesistwo, line width=1.4pt, rounded corners=4pt] (tA) rectangle (tB);
+	\end{scope}
+	\node[font=\footnotesize\bfseries, text=thesisone, anchor=north west, inner sep=1pt] at ([yshift=-0.4mm]tA) {1st};
+	\node[font=\footnotesize\bfseries, text=thesistwo, anchor=north east, inner sep=1pt] at ([yshift=-0.4mm]tB |- tA) {2nd};
+}
+
+\begin{document}
+
+% page 1 : les deux extrêmes
+\begin{tikzpicture}
+	\common
+	\colnothing
+	\coleverything
+\end{tikzpicture}
+
+% page 2 : + cette thèse
+\begin{tikzpicture}
+	\common
+	\colnothing
+	\coleverything
+	\colbasis
+	\thesis
+\end{tikzpicture}
+
+% page 3 : tout le spectre
+\begin{tikzpicture}
+	\common
+	\colnothing
+	\colcoeffs
+	\colprecond
+	\colmesh
+	\colbasis
+	\colmix
+	\coleverything
+	\thesis
+\end{tikzpicture}
+
+\end{document}

@@ -1,0 +1,50 @@
+\section{Conclusion}
+
+% ouverture vers la 2nde hybridation (slide « From frozen prior to learned basis » de la soutenance, introduction de la 2nde)
+\begin{frame}{From frozen prior to learned basis}
+	\vspace{-5pt}
+	\textbf{1st hybridization:} neural prior trained offline, then \coloredonly<1>{frozen}: a priori error estimates.
+
+	\textbf{Limit:} the gain is bounded by the \coloredonly<1>{quality of the prior}, trained apart from the scheme.
+
+	% pas d'environnement center : ses espaces (\topsep) sont compressibles et la 1re figure remontait à l'overlay 2, quand la slide devient pleine
+	\vspace{1pt}
+	{\centering\includegraphics[page=1]{images/contrib2/transition/transition.pdf}\par}
+
+	\vspace{-1pt}
+	\blk*{2}{%
+		\textbf{2nd hybridization (next talk):} learn the basis \coloredonly<2>{through the solver}.
+
+		\textbf{Advantage:} basis adapted to the scheme, \coloredonly<2>{not bounded by a frozen prior}.
+	}
+
+	\only<2->{%
+		\vspace{-5pt}
+		{\centering\includegraphics[page=2]{images/contrib2/transition/transition.pdf}\par}
+	}%
+
+\end{frame}
+
+% conclusion : overlay 1 : 1ère hybridation (bleu) ; overlay 2 : renvoi vers la 2nde (vert, titre de la soutenance), présentée juste après la pause par E. Franck ; overlay 3 : remerciements
+\begin{frame}{Conclusion and perspectives}
+	\tcbset{top=2pt,bottom=2pt,toptitle=1pt,bottomtitle=1pt,before skip=2pt,after skip=4pt}
+	\begin{contribbox}{cblue}{\sffamily 1st hybridization: enriching CG spaces with a neural prior}
+		\begin{itemize}\setlength{\itemsep}{1pt}
+			\item Convergence orders preserved, gain set by the \coloredonly<1>{quality of the prior} (its derivatives)
+			\item Additive approach: \coloredonly<1>{coarser meshes} for the same accuracy
+			\item Parametric setting: \coloredonly<1>{cheaper than the FEM} once enough parameters are solved (training included)
+		\end{itemize}
+		\textbf{Perspectives:} complex geometries, time-dependent and non-linear problems
+	\end{contribbox}
+
+	\only<2->{%
+		\begin{contribbox}{cgreen}{\sffamily 2nd hybridization: learning the basis through the solver}
+			$\to$ Next talk by \textbf{Emmanuel Franck}, right after the coffee break
+		\end{contribbox}
+	}
+
+	\only<3->{%
+		\vspace{10pt}
+		{\centering\Large\textcolor{hl}{\textbf{Thank you for your attention!}}\par}
+	}
+\end{frame}

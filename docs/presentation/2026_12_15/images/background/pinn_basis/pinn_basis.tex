@@ -1,0 +1,61 @@
+%% Figure standalone : fonctions de base psi_j^theta de la dernière couche cachée d'un PINN 1D (6 neurones), -u''=f sur (0,1).
+%% Page 1 : à l'initialisation ; page 2 : après entraînement. Même cadre sur les deux pages. Neutre (figure commune) ;
+%% couleurs des courbes dans l'esprit de cg_basis (ni bleu, ni vert, ni rouge, ni orange).
+%% Données : CSV générés par NewScimBa (branche double_backend),
+%%   examples/examples_jax/manuscrit_thesis_fred/figures_slides/pinn_last_layer_basis_1d.py <ce dossier>
+%%   (MLP [16, 6], tanh, SS-BFGS 1000 itérations, erreur L2 relative 1.6e-3).
+%% Compilation : à l'enregistrement dans VS Code (LaTeX Workshop, commentaire magique ci-dessous),
+%% ou images/build_fig.sh images/background/pinn_basis/pinn_basis.tex
+% !TEX program = lualatex
+\documentclass[10pt,border=2pt,multi=tikzpicture]{standalone}
+
+\makeatletter\def\input@path{{../../}{../../../}}\makeatother % figpreamble.sty (images/) et diapocolors.sty (racine)
+
+\usepackage{figpreamble}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+\definecolor{bas1}{RGB}{128,60,170}
+\definecolor{bas2}{RGB}{160,90,40}
+\definecolor{bas3}{RGB}{210,50,150}
+\definecolor{bas4}{RGB}{120,120,0}
+\definecolor{bas5}{RGB}{90,90,90}
+\definecolor{bas6}{RGB}{170,130,190}
+
+\pgfplotsset{psiaxis/.style={
+			width=3.6cm, height=2.3cm, scale only axis,
+			xmin=0, xmax=1, ymin=-1.15, ymax=1.15,
+			axis lines=left, axis line style={neutral},
+			xtick={0,1}, ytick={-1,0,1},
+			tick label style={font=\scriptsize, neutral}, tick style={neutral},
+			every axis plot/.append style={thick, no marks},
+			clip=true,
+		}}
+
+% une courbe par fonction de base
+\newcommand{\psicurves}[1]{%
+	\pgfplotsinvokeforeach{1,...,6}{
+		\addplot[color=bas##1] table[x=x, y=psi##1, col sep=comma] {#1};
+	}
+}
+
+% titre au-dessus du graphe ; le cadre est fixé par l'axe (identique sur les deux pages)
+\newcommand{\psiplot}[2]{%
+	\begin{axis}[psiaxis]
+		\psicurves{#1}
+	\end{axis}
+	\node[font=\footnotesize, neutral, anchor=south west] at (-0.1,2.45) {#2};
+	\useasboundingbox (-0.6,-0.45) rectangle (3.8,2.9);
+}
+
+\begin{document}
+
+\begin{tikzpicture}
+	\psiplot{basis_init.csv}{$\psi_j^\theta$ at initialization}
+\end{tikzpicture}
+
+\begin{tikzpicture}
+	\psiplot{basis_trained.csv}{$\psi_j^\theta$ after training}
+\end{tikzpicture}
+
+\end{document}
