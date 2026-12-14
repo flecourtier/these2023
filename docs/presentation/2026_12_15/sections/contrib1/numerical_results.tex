@@ -174,12 +174,12 @@
 % figures agrandies (4.1cm) ; 2 overlays : tableaux + légende ensemble (message « Gains also with complex PDEs, geometries and mixed BC » retiré, dit à l'oral)
 % gains moyens sur N_mu = 50 paramètres (colonne mean_FEM) : aniso gains_table_case3_firstN.csv (N=20), anneau Tab_stats_case5_v2_firstN.csv (h=1.33e-1)
 \newcommand{\gainrow}[3]{{\small\begin{tabular}{lccc}
-			\toprule
-			$k$                 & 1                      & 2                      & 3                      \\
-			\midrule
-			\textbf{mean gain} & \textcolor{hl}{$\times#1$} & \textcolor{hl}{$\times#2$} & \textcolor{hl}{$\times#3$} \\
-			\bottomrule
-		\end{tabular}}}
+				\toprule
+				$k$                & 1                          & 2                          & 3                          \\
+				\midrule
+				\textbf{mean gain} & \textcolor{hl}{$\times#1$} & \textcolor{hl}{$\times#2$} & \textcolor{hl}{$\times#3$} \\
+				\bottomrule
+			\end{tabular}}}
 \begin{frame}{Extra results}
 	\begin{minipage}[t]{0.48\linewidth}
 		\centering
@@ -312,4 +312,29 @@
 		\vspace{14pt}
 		\uncover<4>{\large\textcolor{hl}{\textbf{Learn both together?}}}
 	\end{minipage}
+\end{frame}
+
+% ouverture vers la 2nde hybridation (slide « From frozen prior to learned basis » de la soutenance, introduction de la 2nde)
+\begin{frame}{From frozen prior to learned basis}
+	\vspace{-5pt}
+	\textbf{1st hybridization:} neural prior trained offline, then \coloredonly<1>{frozen}: a priori error estimates.
+
+	\textbf{Limit:} the gain is bounded by the \coloredonly<1>{quality of the prior}, trained apart from the scheme.
+
+	% pas d'environnement center : ses espaces (\topsep) sont compressibles et la 1re figure remontait à l'overlay 2, quand la slide devient pleine
+	\vspace{1pt}
+	{\centering\includegraphics[page=1]{images/contrib2/transition/transition.pdf}\par}
+
+	\vspace{-1pt}
+	\blk*{2}{%
+		\textbf{2nd hybridization (next talk):} learn the basis \coloredonly<2>{through the solver}.
+
+		\textbf{Advantage:} basis adapted to the scheme, \coloredonly<2>{not bounded by a frozen prior}.
+	}
+
+	\only<2->{%
+		\vspace{-5pt}
+		{\centering\includegraphics[page=2]{images/contrib2/transition/transition.pdf}\par}
+	}%
+
 \end{frame}
