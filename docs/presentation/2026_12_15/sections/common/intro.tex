@@ -26,24 +26,24 @@
 				\textcolor{neutral}{single solve}             & \onslide<3->{\pro{efficient}}                                   & \onslide<3->{\con{costly optimization}}                         \\
 				\textcolor{neutral}{parametric}               & \onslide<3->{\con{one solve per $\bm{\mu}$}}                    & \onslide<3->{\pro{one optimization}}                            \\
 				\midrule
-				\textcolor{neutral}{theoretical guarantees}   & \onslide<4->{\hl{7-}{\pro{error analysis}}}                     & \onslide<4->{\con{none}}                                        \\
-				\textcolor{neutral}{approx. solution / space} & \onslide<5->{\con{linear / fixed}}                              & \onslide<5->{\hl{7-}{\pro{nonlinear / adapts to the solution}}} \\
+				\textcolor{neutral}{theoretical guarantees}   & \onslide<4->{\hl{6-}{\pro{error analysis}}}                     & \onslide<4->{\con{none}}                                        \\
+				\textcolor{neutral}{approx. solution / space} & \onslide<5->{\con{linear / fixed}}                              & \onslide<5->{\hl{6-}{\pro{nonlinear / adapts to the solution}}} \\
 				\bottomrule
 			\end{tabular}%
 		}%
 	}
 
 	% 1re famille de l'ancienne slide « Related approaches » (supprimée ; la 2nde famille, solveur différentiable, concerne la 2nde hybridation)
+	% \vspace{8pt}
+	% \only<6->{%
+	% 	\textbf{Enriched FE spaces:} GFEM \refin{StrouboulisCoppsBabuska2001}{Strouboulis et al.} $\;\cdot\;$ XFEM \refin{Moes1999}{Moës et al.} $\;\cdot\;$ $\varphi$-FEM \refin{DuprezLozinski2020}{Duprez and Lozinski}
+
+	% 	\vspace{3pt}
+	% 	\hspace{1em}\con{requires a priori knowledge} \footnotesize(solution / geometry)
+	% }
+
 	\vspace{8pt}
 	\only<6->{%
-		\textbf{Enriched FE spaces:} GFEM \refin{StrouboulisCoppsBabuska2001}{Strouboulis et al.} $\;\cdot\;$ XFEM \refin{Moes1999}{Moës et al.} $\;\cdot\;$ $\varphi$-FEM \refin{DuprezLozinski2020}{Duprez and Lozinski}
-
-		\vspace{3pt}
-		\hspace{1em}\con{requires a priori knowledge} \footnotesize(solution / geometry)
-	}
-
-	\vspace{8pt}
-	\only<7->{%
 		\makebox[\linewidth][c]{\fcolorbox{accent}{white}{\textbf{\textcolor{accent}{Hybridization: enrich the FE space with a neural prior}}}}
 	}
 
